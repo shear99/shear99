@@ -2,41 +2,45 @@
 
 # Hi, I'm Byeongsu Kwon
 
-I work mostly in C++ and Python, with a focus on embedded systems and computer vision.
-I build and run Raspberry Pi–based systems that are in real use, including digital signage and a vehicle access gate.
+I write C++ and Python, mostly for embedded Linux and computer vision.
+Right now I build and maintain Raspberry Pi systems that run in the field: a digital signage network and a parking gate controller.
 
 ## Projects
 
-### [PoseNavigator](https://github.com/shear99/PoseNavigator)
-Real-time posing guide for portrait photography.
-Keypoints from ViTPose are turned into a graph, and a Graph Attention Network compares the current pose against a reference pose, highlighting the joints that need adjusting.
-
-`Python` `Pose Estimation` `GAT`
-
-### [VisionCraft: Smart Factory](https://github.com/VisionCraft2025)
-Team project from an embedded software training program.
-A smart factory line that sorts PET bottles with a camera, talks to devices over MQTT, and monitors everything from a Qt dashboard.
-
-`C++` `Qt` `MQTT` `OpenCV`
-
 ### [Smart Digital Signage](https://github.com/shear99/smart-signage)
-A server pushes videos, captions, and event schedules to Raspberry Pi displays, where a C++/Qt client shows them.
-Downloads are staged and verified before going live, so the screen never plays a half-written file and always falls back to the last good content.
+A server publishes videos, captions, and floor-by-floor event schedules, and Raspberry Pi displays pick them up over WebSocket.
+A Python agent downloads each release with resumable HTTP Range requests, checks every file's SHA-256, and only then swaps it in with an atomic rename, so a failed or partial download never reaches the screen.
+On the device, a C++/Qt client watches the active bundle, waits for the current video to finish before changing the playlist, and chooses the output screen by DRM connector and EDID.
 
-`C++` `Qt/QML` `Python` `WebSocket` `Raspberry Pi`
+`C++20` `Qt 6/QML` `Python` `WebSocket` `Raspberry Pi`
 
-### [Parking Gate & License Plate Recognition](https://github.com/shear99/parking-gate-system)
-Adds remote control and plate recognition to an existing parking barrier.
-The Pi reads plates from the camera feed, decides whether to let the car in, and sends the command to the barrier's controller over MQTT and RS232. The repo also covers how the plate recognition models were trained and evaluated.
+### [Parking Gate Controller](https://github.com/shear99/parking-gate-system)
+Remote control and license plate recognition added to an existing parking barrier.
+Web requests go through a server coordinator to an agent on the Pi, which checks command TTL and device state and merges duplicate open/close requests before anything is sent.
+Commands travel over MQTT to a KC868-A6 board and then as raw RS232 frames to the barrier's own controller. The agent tracks "the board received it" separately from "the barrier actually moved," since the gate can also be opened by a remote or a sensor.
+Plate recognition runs on the Pi with OpenCV and ONNX Runtime: detect the plate inside an entry-lane ROI, crop it, then OCR it.
 
-`C++` `Python` `MQTT` `RS232` `Computer Vision`
+`C++20` `MQTT` `RS232` `OpenCV` `ONNX Runtime`
 
-## Tech Stack
+### [VisionCraft](https://github.com/VisionCraft2025) (team project)
+A smart factory demo line that sorts PET bottles with a camera, built during an embedded software training program.
+My part was the data side: an MQTT-to-MongoDB bridge that files device logs by type and severity under ULID-based IDs, a remote query tool and Qt viewer for logs and error clips, and TLS for the MQTT links.
+
+`C++` `Qt` `MQTT` `MongoDB`
+
+### [PoseNavigator](https://github.com/shear99/PoseNavigator)
+A real-time posing guide for portrait photos (Ajou University SoftCon 2024-2).
+Webcam keypoints from ViTPose/MMPose become a 17-node skeleton graph, where each joint carries its position plus weighted direction vectors to its neighbors.
+A two-layer Graph Attention Network suggests a better pose, and the overlay pulses on each joint that needs to move, shifting from red to green as you get closer.
+
+`Python` `PyTorch Geometric` `GAT` `MMPose`
+
+## Tech
 
 | Area | Tools |
 | --- | --- |
 | Languages | C++, Python |
-| GUI | Qt, QML |
-| Embedded & Communication | Raspberry Pi, ESP32 (KC868-A6), MQTT, RS232 |
-| Vision | OpenCV, license plate recognition, pose estimation |
-| Environment | Linux, CMake |
+| UI | Qt, QML |
+| Devices & protocols | Raspberry Pi, ESP32 (KC868-A6), MQTT, RS232, WebSocket |
+| Vision | OpenCV, ONNX Runtime, pose estimation |
+| Build & OS | Linux, CMake |
