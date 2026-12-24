@@ -2,8 +2,24 @@
 
 # 안녕하세요, 권병수입니다.
 
-C++와 Python을 주로 사용하며, 임베디드 시스템과 컴퓨터 비전에 관심이 있습니다.
+C++와 Python을 주로 사용하며, 로컬 LLM 추론 엔진, 임베디드 시스템, 컴퓨터 비전에 관심이 있습니다.
 Raspberry Pi 기반 안내 화면과 차량 출입 시스템을 개발·운영하고 있습니다.
+
+## 로컬 LLM 추론 엔진
+
+로컬 GPU에서 LLM을 실행하는 오픈소스 엔진에 기여하고 있으며, Windows와 RTX 5090 환경에서 테스트합니다.
+
+### [Basalt](https://github.com/jesdga95/basalt) ([병합된 PR 20개 이상](https://github.com/jesdga95/basalt/pulls?q=is%3Apr+author%3Ashear99+is%3Amerged))
+NVIDIA Blackwell GPU용 C++/CUDA 추론 엔진입니다. 주로 서버와 이미지·영상·문서 입력 부분을 개선했습니다.
+- **긴 에이전트 대화**: 대화에 이미 있는 이미지와 영상을 매번 다시 인코딩하고 읽지 않도록 했습니다. 스크린샷 에이전트의 30번째 턴에서 첫 토큰까지 걸리는 시간이 12.5초에서 1.3초로 줄었습니다 ([#3572](https://github.com/jesdga95/basalt/pull/3572)).
+- **영상**: 각 시점에 실제로 화면에 있던 프레임을 모델에 전달하고, 브라우저로 녹화한 영상을 끝까지 읽도록 했습니다 ([#4386](https://github.com/jesdga95/basalt/pull/4386), [#3516](https://github.com/jesdga95/basalt/pull/3516)).
+- **문서**: PDF 양식에 입력된 값과 스캔한 페이지가 모델에 전달되도록 했습니다 ([#4387](https://github.com/jesdga95/basalt/pull/4387), [#4385](https://github.com/jesdga95/basalt/pull/4385)).
+- **대화 형식**: Muse Glimmer와 Mistral 5의 시스템 메시지, 도구 호출, JSON 출력 처리를 수정했습니다 ([#3573](https://github.com/jesdga95/basalt/pull/3573), [#3595](https://github.com/jesdga95/basalt/pull/3595), [#3537](https://github.com/jesdga95/basalt/pull/3537)).
+
+### [llama.cpp](https://github.com/ggml-org/llama.cpp)
+Windows에서 CUDA 백엔드가 다른 프로세스가 사용 중인 VRAM을 빈 메모리로 계산하는 문제를 찾았습니다. 이 때문에 기본 설정에서 GPU 메모리가 넘쳐 생성 속도가 62.4 tokens/s에서 3.5 tokens/s로 떨어집니다. 측정 결과와 시험해 본 수정 방법을 함께 보고했습니다 ([#35752](https://github.com/ggml-org/llama.cpp/issues/35752)).
+
+`C++` `CUDA` `Python` `LLM Inference` `Multimodal`
 
 ## Projects
 
@@ -36,6 +52,7 @@ Python 서버에서 배포한 영상·자막·일정을 Raspberry Pi와 동기�
 | 분야 | 주로 사용한 기술 |
 | --- | --- |
 | Languages | C++, Python |
+| LLM Inference | Basalt, llama.cpp, CUDA |
 | GUI | Qt, QML |
 | Embedded & Communication | Raspberry Pi, ESP32/KC868-A6, MQTT, RS232 |
 | Vision | OpenCV, 번호판 인식, 관절 추정 |
