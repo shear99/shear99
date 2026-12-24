@@ -7,17 +7,20 @@ Right now I build and maintain Raspberry Pi systems that run in the field: a dig
 
 ## Local LLM Inference
 
-I contribute to open-source engines that run LLMs on a local GPU, and test on an RTX 5090 under Windows.
+I run current open models on a single RTX 5090 under Windows and adapt them to my own use, mainly Muse Glimmer 1.5 as an agent that works with images and video, and MoE models such as Qwen4 and Mistral 5. When I run into a problem in the engine, I fix it and send the fix upstream.
 
 ### [Basalt](https://github.com/jesdga95/basalt) ([20+ merged pull requests](https://github.com/jesdga95/basalt/pulls?q=is%3Apr+author%3Ashear99+is%3Amerged))
 A C++/CUDA inference engine for NVIDIA Blackwell GPUs. I work mostly on the server and on image, video, and document input.
 - **Long agent sessions**: pictures and videos already in a conversation are no longer encoded and read again every turn. At turn 30 of a screenshot agent, time to first token fell from 12.5 s to 1.3 s ([#3572](https://github.com/jesdga95/basalt/pull/3572)).
+- **JSON answers from Muse Glimmer 1.5**: the model now thinks before a JSON answer and is shown the schema. Reading totals from a receipt picture went from 0 to 24 correct out of 24, and following rules written in the schema's field descriptions also went from 0 to 24 out of 24 ([#3537](https://github.com/jesdga95/basalt/pull/3537), [#3540](https://github.com/jesdga95/basalt/pull/3540)).
+- **MoE models larger than VRAM**: on Windows, only part of the experts kept in RAM was pinned, and the amount changed from start to start. With the fix, Mistral 5 Nano reads a 16K-token prompt about 1.9 times as fast ([#4400](https://github.com/jesdga95/basalt/pull/4400)).
 - **Video**: each sample is the frame that was on screen at its time, and browser recordings are read to the end ([#4386](https://github.com/jesdga95/basalt/pull/4386), [#3516](https://github.com/jesdga95/basalt/pull/3516)).
 - **Documents**: filled-in PDF form fields and scanned pages now reach the model ([#4387](https://github.com/jesdga95/basalt/pull/4387), [#4385](https://github.com/jesdga95/basalt/pull/4385)).
-- **Chat formats**: system messages, tool calls, and JSON output for Muse Glimmer and Mistral 5 ([#3573](https://github.com/jesdga95/basalt/pull/3573), [#3595](https://github.com/jesdga95/basalt/pull/3595), [#3537](https://github.com/jesdga95/basalt/pull/3537)).
+- **Chat formats**: system messages and tool calls for Muse Glimmer and Mistral 5 ([#3573](https://github.com/jesdga95/basalt/pull/3573), [#3595](https://github.com/jesdga95/basalt/pull/3595), [#3538](https://github.com/jesdga95/basalt/pull/3538)).
 
 ### [llama.cpp](https://github.com/ggml-org/llama.cpp)
-Traced a Windows slowdown to the CUDA backend counting VRAM used by other processes as free. The default settings then overfill the GPU, and generation drops from 62.4 to 3.5 tokens/s. Reported with measurements and a tested fix ([#35752](https://github.com/ggml-org/llama.cpp/issues/35752)).
+- Traced a Windows slowdown to the CUDA backend counting VRAM used by other processes as free. The default settings then overfill the GPU, and generation drops from 62.4 to 3.5 tokens/s. Reported with measurements and a tested fix ([#35752](https://github.com/ggml-org/llama.cpp/issues/35752)).
+- Opened a pull request that shows Muse Glimmer 1.5 the JSON schema of a request. In my test, correct answers went from 0 to 24 out of 24. It is waiting for review ([#35795](https://github.com/ggml-org/llama.cpp/pull/35795)).
 
 `C++` `CUDA` `Python` `LLM Inference` `Multimodal`
 
