@@ -2,8 +2,24 @@
 
 # Hi, I'm Byeongsu Kwon
 
-I write C++ and Python, mostly for embedded Linux and computer vision.
+I write C++ and Python for local LLM inference engines, embedded Linux, and computer vision.
 Right now I build and maintain Raspberry Pi systems that run in the field: a digital signage network and a parking gate controller.
+
+## Local LLM Inference
+
+I contribute to open-source engines that run LLMs on a local GPU, and test on an RTX 5090 under Windows.
+
+### [Basalt](https://github.com/jesdga95/basalt) ([20+ merged pull requests](https://github.com/jesdga95/basalt/pulls?q=is%3Apr+author%3Ashear99+is%3Amerged))
+A C++/CUDA inference engine for NVIDIA Blackwell GPUs. I work mostly on the server and on image, video, and document input.
+- **Long agent sessions**: pictures and videos already in a conversation are no longer encoded and read again every turn. At turn 30 of a screenshot agent, time to first token fell from 12.5 s to 1.3 s ([#3572](https://github.com/jesdga95/basalt/pull/3572)).
+- **Video**: each sample is the frame that was on screen at its time, and browser recordings are read to the end ([#4386](https://github.com/jesdga95/basalt/pull/4386), [#3516](https://github.com/jesdga95/basalt/pull/3516)).
+- **Documents**: filled-in PDF form fields and scanned pages now reach the model ([#4387](https://github.com/jesdga95/basalt/pull/4387), [#4385](https://github.com/jesdga95/basalt/pull/4385)).
+- **Chat formats**: system messages, tool calls, and JSON output for Muse Glimmer and Mistral 5 ([#3573](https://github.com/jesdga95/basalt/pull/3573), [#3595](https://github.com/jesdga95/basalt/pull/3595), [#3537](https://github.com/jesdga95/basalt/pull/3537)).
+
+### [llama.cpp](https://github.com/ggml-org/llama.cpp)
+Traced a Windows slowdown to the CUDA backend counting VRAM used by other processes as free. The default settings then overfill the GPU, and generation drops from 62.4 to 3.5 tokens/s. Reported with measurements and a tested fix ([#35752](https://github.com/ggml-org/llama.cpp/issues/35752)).
+
+`C++` `CUDA` `Python` `LLM Inference` `Multimodal`
 
 ## Projects
 
@@ -40,6 +56,7 @@ A two-layer Graph Attention Network suggests a better pose, and the overlay puls
 | Area | Tools |
 | --- | --- |
 | Languages | C++, Python |
+| LLM inference | Basalt, llama.cpp, CUDA |
 | UI | Qt, QML |
 | Devices & protocols | Raspberry Pi, ESP32 (KC868-A6), MQTT, RS232, WebSocket |
 | Vision | OpenCV, ONNX Runtime, pose estimation |
