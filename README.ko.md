@@ -7,17 +7,20 @@ Raspberry Pi 기반 안내 화면과 차량 출입 시스템을 개발·운영�
 
 ## 로컬 LLM 추론 엔진
 
-로컬 GPU에서 LLM을 실행하는 오픈소스 엔진에 기여하고 있으며, Windows와 RTX 5090 환경에서 테스트합니다.
+요즘 많이 쓰는 공개 모델을 Windows와 RTX 5090 한 장으로 돌리면서 용도에 맞게 고쳐 씁니다. 이미지와 영상을 다루는 에이전트로 쓰는 Muse Glimmer 1.5, 그리고 Qwen4나 Mistral 5 같은 MoE 모델을 주로 다룹니다. 그 과정에서 엔진의 문제를 찾으면 고쳐서 오픈소스에 올립니다.
 
 ### [Basalt](https://github.com/jesdga95/basalt) ([병합된 PR 20개 이상](https://github.com/jesdga95/basalt/pulls?q=is%3Apr+author%3Ashear99+is%3Amerged))
 NVIDIA Blackwell GPU용 C++/CUDA 추론 엔진입니다. 주로 서버와 이미지·영상·문서 입력 부분을 개선했습니다.
 - **긴 에이전트 대화**: 대화에 이미 있는 이미지와 영상을 매번 다시 인코딩하고 읽지 않도록 했습니다. 스크린샷 에이전트의 30번째 턴에서 첫 토큰까지 걸리는 시간이 12.5초에서 1.3초로 줄었습니다 ([#3572](https://github.com/jesdga95/basalt/pull/3572)).
+- **Muse Glimmer 1.5의 JSON 답변**: 모델이 JSON으로 답하기 전에 먼저 생각하고, 요청에 담긴 스키마도 볼 수 있도록 했습니다. 영수증 사진 읽기와 스키마의 필드 설명에 적힌 규칙 지키기 시험에서 정답이 각각 24번 중 0번에서 24번으로 늘었습니다 ([#3537](https://github.com/jesdga95/basalt/pull/3537), [#3540](https://github.com/jesdga95/basalt/pull/3540)).
+- **VRAM보다 큰 MoE 모델**: Windows에서 RAM에 둔 전문가(expert) 가중치의 일부만 고정되고, 그 양이 실행할 때마다 달라지던 문제를 고쳤습니다. Mistral 5 Nano가 16K 토큰 입력을 읽는 속도가 약 1.9배가 됐습니다 ([#4400](https://github.com/jesdga95/basalt/pull/4400)).
 - **영상**: 각 시점에 실제로 화면에 있던 프레임을 모델에 전달하고, 브라우저로 녹화한 영상을 끝까지 읽도록 했습니다 ([#4386](https://github.com/jesdga95/basalt/pull/4386), [#3516](https://github.com/jesdga95/basalt/pull/3516)).
 - **문서**: PDF 양식에 입력된 값과 스캔한 페이지가 모델에 전달되도록 했습니다 ([#4387](https://github.com/jesdga95/basalt/pull/4387), [#4385](https://github.com/jesdga95/basalt/pull/4385)).
-- **대화 형식**: Muse Glimmer와 Mistral 5의 시스템 메시지, 도구 호출, JSON 출력 처리를 수정했습니다 ([#3573](https://github.com/jesdga95/basalt/pull/3573), [#3595](https://github.com/jesdga95/basalt/pull/3595), [#3537](https://github.com/jesdga95/basalt/pull/3537)).
+- **대화 형식**: Muse Glimmer와 Mistral 5의 시스템 메시지와 도구 호출 처리를 수정했습니다 ([#3573](https://github.com/jesdga95/basalt/pull/3573), [#3595](https://github.com/jesdga95/basalt/pull/3595), [#3538](https://github.com/jesdga95/basalt/pull/3538)).
 
 ### [llama.cpp](https://github.com/ggml-org/llama.cpp)
-Windows에서 CUDA 백엔드가 다른 프로세스가 사용 중인 VRAM을 빈 메모리로 계산하는 문제를 찾았습니다. 이 때문에 기본 설정에서 GPU 메모리가 넘쳐 생성 속도가 62.4 tokens/s에서 3.5 tokens/s로 떨어집니다. 측정 결과와 시험해 본 수정 방법을 함께 보고했습니다 ([#35752](https://github.com/ggml-org/llama.cpp/issues/35752)).
+- Windows에서 CUDA 백엔드가 다른 프로세스가 사용 중인 VRAM을 빈 메모리로 계산하는 문제를 찾았습니다. 이 때문에 기본 설정에서 GPU 메모리가 넘쳐 생성 속도가 62.4 tokens/s에서 3.5 tokens/s로 떨어집니다. 측정 결과와 시험해 본 수정 방법을 함께 보고했습니다 ([#35752](https://github.com/ggml-org/llama.cpp/issues/35752)).
+- 요청에 담긴 JSON 스키마를 Muse Glimmer 1.5에 보여 주는 PR을 올렸습니다. 직접 시험했을 때 정답이 24번 중 0번에서 24번으로 늘었습니다. 지금은 검토를 기다리고 있습니다 ([#35795](https://github.com/ggml-org/llama.cpp/pull/35795)).
 
 `C++` `CUDA` `Python` `LLM Inference` `Multimodal`
 
