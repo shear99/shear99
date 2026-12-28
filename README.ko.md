@@ -20,7 +20,7 @@ NVIDIA Blackwell GPU용 C++/CUDA 추론 엔진입니다. 주로 서버와 이미
 
 ### [llama.cpp](https://github.com/ggml-org/llama.cpp)
 - Windows에서 CUDA 백엔드가 다른 프로세스가 사용 중인 VRAM을 빈 메모리로 계산하는 문제를 찾았습니다. 이 때문에 기본 설정에서 GPU 메모리가 넘쳐 생성 속도가 62.4 tokens/s에서 3.5 tokens/s로 떨어집니다. 측정 결과와 시험해 본 수정 방법을 함께 보고했습니다 ([#35752](https://github.com/ggml-org/llama.cpp/issues/35752)).
-- 요청에 담긴 JSON 스키마를 Muse Glimmer 1.5에 보여 주는 PR을 올렸습니다. 직접 시험했을 때 정답이 24번 중 0번에서 24번으로 늘었습니다. 지금은 검토를 기다리고 있습니다 ([#35795](https://github.com/ggml-org/llama.cpp/pull/35795)).
+- 요청에 담긴 JSON 스키마를 Muse Glimmer 1.5에 보여 줘서, 필드 설명에 적힌 규칙을 지킬 수 있게 했습니다. 직접 시험했을 때 정답이 24번 중 0번에서 24번으로 늘었고, PR이 병합됐습니다 ([#35795](https://github.com/ggml-org/llama.cpp/pull/35795)).
 
 ### [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)
 저장한 MP4와 WebM 영상에 색 변환 방식이 적혀 있지 않아 플레이어마다 색이 다르게 보이던 문제를 고쳤습니다. 1344x768 MP4를 Chrome에서 볼 때 가장 큰 색 오차가 21에서 3으로 줄었습니다(0~255 기준). PR이 병합됐습니다 ([#2722](https://github.com/leejet/stable-diffusion.cpp/pull/2722)).

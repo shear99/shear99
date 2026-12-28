@@ -20,7 +20,7 @@ A C++/CUDA inference engine for NVIDIA Blackwell GPUs. I work mostly on the serv
 
 ### [llama.cpp](https://github.com/ggml-org/llama.cpp)
 - Traced a Windows slowdown to the CUDA backend counting VRAM used by other processes as free. The default settings then overfill the GPU, and generation drops from 62.4 to 3.5 tokens/s. Reported with measurements and a tested fix ([#35752](https://github.com/ggml-org/llama.cpp/issues/35752)).
-- Opened a pull request that shows Muse Glimmer 1.5 the JSON schema of a request. In my test, correct answers went from 0 to 24 out of 24. It is waiting for review ([#35795](https://github.com/ggml-org/llama.cpp/pull/35795)).
+- Muse Glimmer 1.5 is now shown the JSON schema of a request, so it can follow the rules in the field descriptions. In my test, correct answers went from 0 to 24 out of 24 ([#35795](https://github.com/ggml-org/llama.cpp/pull/35795), merged).
 
 ### [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)
 Exported MP4 and WebM videos did not say how their colors were converted, so players guessed and showed shifted colors. The files now carry that information. For a 1344x768 MP4 in Chrome, the largest color error fell from 21 to 3 on a 0-255 scale ([#2722](https://github.com/leejet/stable-diffusion.cpp/pull/2722), merged).
