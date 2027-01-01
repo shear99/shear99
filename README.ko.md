@@ -9,7 +9,7 @@ Raspberry Pi 기반 안내 화면과 차량 출입 시스템을 개발·운영�
 
 요즘 많이 쓰는 공개 모델을 Windows와 RTX 5090 한 장으로 돌리면서 용도에 맞게 고쳐 씁니다. 이미지와 영상을 다루는 에이전트로 쓰는 Muse Glimmer 1.5, 그리고 Qwen4나 Mistral 5 같은 MoE 모델을 주로 다룹니다. 그 과정에서 엔진의 문제를 찾으면 고쳐서 오픈소스에 올립니다.
 
-### [Basalt](https://github.com/jesdga95/basalt) ([병합된 PR 30개 이상](https://github.com/jesdga95/basalt/pulls?q=is%3Apr+author%3Ashear99+is%3Amerged))
+### [Basalt](https://github.com/jesdga95/basalt) ((https://github.com/jesdga95/basalt/pulls?q=is%3Apr+author%3Ashear99+is%3Amerged))
 NVIDIA Blackwell GPU용 C++/CUDA 추론 엔진입니다. 주로 서버와 이미지·영상·문서 입력 부분을 개선했습니다.
 - **긴 에이전트 대화**: 대화에 이미 있는 이미지와 영상을 매번 다시 인코딩하고 읽지 않도록 했습니다. 스크린샷 에이전트의 30번째 턴에서 첫 토큰까지 걸리는 시간이 12.5초에서 1.3초로 줄었습니다 ([#3572](https://github.com/jesdga95/basalt/pull/3572)).
 - **Muse Glimmer 1.5의 JSON 답변**: 모델이 JSON으로 답하기 전에 먼저 생각하고, 요청에 담긴 스키마도 볼 수 있도록 했습니다. 영수증 사진 읽기와 스키마의 필드 설명에 적힌 규칙 지키기 시험에서 정답이 각각 24번 중 0번에서 24번으로 늘었습니다 ([#3537](https://github.com/jesdga95/basalt/pull/3537), [#3540](https://github.com/jesdga95/basalt/pull/3540)).
